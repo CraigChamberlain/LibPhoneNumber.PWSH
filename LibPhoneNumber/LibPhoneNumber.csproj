@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>LibPhoneNumber</PackageId>
+    <Version>0.0.0</Version>
+    <Authors>Craig Chamberlain</Authors>
+    <Company>Craig Chamberlain IT</Company>
+    <Product>PowerShell Module</Product>
+    <PackageTags>PSModule</PackageTags>
+    <PackageProjectUrl></PackageProjectUrl>
+    <RepositoryUrl>https://github.com/CraigChamberlain/LibPhoneNumber</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
+    <PackageReference Include="System.Management.Automation" Version="7.6.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="LibPhoneNumber.psd1">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
