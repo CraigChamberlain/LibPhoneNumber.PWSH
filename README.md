@@ -30,4 +30,4 @@ Install-Module LibPhoneNumber.PWSH
 # > "+44 117 496 0123" 
 ````
       
-For a more complete set of examples please browse he [tests](https://github.com/CraigChamberlain/LibPhoneNumber.PWSH/tree/main/LibPhoneNumber.PWSH/tests) directory.
+For a more complete set of examples please browse the [tests](https://github.com/CraigChamberlain/LibPhoneNumber.PWSH/tree/master/LibPhoneNumber/tests) directory.
