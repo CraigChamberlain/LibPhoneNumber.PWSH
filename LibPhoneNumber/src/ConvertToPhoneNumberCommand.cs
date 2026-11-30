@@ -16,6 +16,9 @@ namespace LibPhoneNumber
         [ValidateSet(typeof(Region))]
         public string DefaultRegion { get; set; } = defaultRegion;
 
+        [Parameter(ValueFromPipelineByPropertyName = true)]
+        public SwitchParameter ValidateNumber { get; set; }
+
         protected override void ProcessRecord()
         {
             foreach (var number in PhoneNumber)
@@ -29,6 +32,11 @@ namespace LibPhoneNumber
                 {
                     phoneNumber = phoneNumberUtil.Parse(number, this.DefaultRegion);
                 }
+
+                if (ValidateNumber.IsPresent && !phoneNumberUtil.IsValidNumber(phoneNumber)) {
+                    throw new ValidationMetadataException($"Comination of PhoneNumber: {number} and DefaultRegion: {DefaultRegion} produce an invalid PhoneNumber object.");
+                }
+
                 WriteObject(phoneNumber);
             }
             base.ProcessRecord();

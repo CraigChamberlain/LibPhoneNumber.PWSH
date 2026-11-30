@@ -8,7 +8,7 @@ Describe 'ConvertTo-PhoneNumber' {
         @{Name ="Spanish Number With Spanish Code and 00 but UK Region"; Number = "0034612 934 213"; Region = "GB"; CountryCode = 34 ; NationalNumber = 612934213},
         @{Name ="French Number With French Code and + but UK Region"; Number = "+33476804255"; Region = "GB"; CountryCode = 33 ; NationalNumber = 476804255},
         @{Name ="French Number With French Code and 00 but UK Region"; Number = "0033476804255"; Region = "GB"; CountryCode = 33 ; NationalNumber = 476804255},
-        @{Name ="US Number With No Code and 00 but UK Region"; Number = "2024561111"; Region = "GB"; CountryCode = 44 ; NationalNumber = 2024561111} #This is not a valid UK number. Need to work on this in Test-PhoneNumber.
+        @{Name ="US Number With No Code and 00 but UK Region"; Number = "2024561111"; Region = "GB"; CountryCode = 44 ; NationalNumber = 2024561111} #This is not a valid UK number.
     )
     It '<Name>: <Number>, <Region> Named Parameter' -ForEach $data {
 
@@ -138,6 +138,20 @@ Describe 'ConvertTo-PhoneNumber' {
          
             $PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber 01234453453 -DefaultRegion "GB" 
             $PhoneNumber | Should-HaveType ([PhoneNumbers.PhoneNumber])
+    }
+
+
+    It 'US Number With 001 or +1 prefix but UK Region and ValidateNumber Switch'{
+
+        Should-Throw -ExceptionType "System.Management.Automation.ValidationMetadataException" -ScriptBlock {
+            ConvertTo-PhoneNumber -PhoneNumber "2024561111" -DefaultRegion "GB" -ValidateNumber}
+
+    }
+
+    It 'US Number With 001 prefix but UK Region and ValidateNumber Switch'{
+
+        ConvertTo-PhoneNumber -PhoneNumber "0012024561111" -DefaultRegion "GB" -ValidateNumber
+
     }
    
 }
