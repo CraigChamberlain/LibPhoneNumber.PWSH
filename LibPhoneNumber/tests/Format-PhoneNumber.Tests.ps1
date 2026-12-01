@@ -18,6 +18,16 @@ Describe 'Format-PhoneNumber' {
 
         $phoneNumber | Format-PhoneNumber | Should -Be $E164
     }
+    It '<Name> From Pipe as Array' -ForEach $data {
+
+        $phoneNumberBuilder = [PhoneNumbers.PhoneNumber+Builder]::new()
+        $phoneNumberBuilder.CountryCode = $CountryCode
+        $phoneNumberBuilder.NationalNumber = $NationalNumber
+        $phoneNumber = $phoneNumberBuilder.Build()
+
+        $format = @($phoneNumber,$phoneNumber,$phoneNumber) | Format-PhoneNumber -NumberFormat E164
+        $format[2] | Should -Be $E164
+    }
     It '<Name> From Pipe By Name' -ForEach $data {
 
         $phoneNumberBuilder = [PhoneNumbers.PhoneNumber+Builder]::new()
