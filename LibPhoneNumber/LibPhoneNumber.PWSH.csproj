@@ -15,7 +15,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
+    <None Remove="en-GB\LibPhoneNumber.PWSH.dll-Help.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="en-GB\LibPhoneNumber.PWSH.dll-Help.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+     <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
     <PackageReference Include="System.Management.Automation" Version="7.6.10" />
   </ItemGroup>
 

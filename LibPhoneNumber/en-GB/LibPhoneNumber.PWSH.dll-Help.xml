@@ -1,0 +1,959 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpItems xmlns:maml="http://schemas.microsoft.com/maml/2004/10" xmlns:command="http://schemas.microsoft.com/maml/dev/command/2004/10" xmlns:dev="http://schemas.microsoft.com/maml/dev/2004/10" schema="maml" xmlns="http://msh">
+  <command:command>
+    <command:details>
+      <command:name>ConvertTo-PhoneNumber</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberUtil.Parse()</maml:para>
+      </maml:description>
+      <command:verb>ConvertTo</command:verb>
+      <command:noun>PhoneNumber</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Can take a phone number with a variety of formats with a Default Region or simply in E.164 formatting e.g. +14155552671
+
+Parses a string and returns it in proto buffer format. This method will throw a NumberParseException if the number is not considered to be a possible number.
+Note that validation of whether the number is actually a valid number for a particular region is only performed with the use of the -ValidateNumber switch.
+This could also be done separately with Test-PhoneNumber.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>ConvertTo-PhoneNumber</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">string[]</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String[]</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DefaultRegion</maml:name>
+          <maml:description />
+          <command:parameterValueGroup>
+            <command:parameterValue required="false" variableLength="false">AC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AX</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">AZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BB</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BJ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BQ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">BZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CV</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CX</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">CZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DJ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">DZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">EC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">EE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">EG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">EH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ER</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ES</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ET</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FJ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">FR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GB</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GP</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GQ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">GY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">HK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">HN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">HR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">HT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">HU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ID</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IQ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">IT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">JE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">JM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">JO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">JP</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KP</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">KZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LB</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LV</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">LY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ME</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ML</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MP</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MQ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MV</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MX</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">MZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NP</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">OM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">PY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">QA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SB</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SJ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ST</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SV</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SX</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TD</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TH</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TJ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TO</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TR</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TV</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">TZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">UA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">UG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">US</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">UY</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">UZ</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VC</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VG</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VI</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VN</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">VU</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">WF</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">WS</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">XK</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">YE</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">YT</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ZA</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ZM</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ZW</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">ZZ</command:parameterValue>
+          </command:parameterValueGroup>
+          <command:parameterValue required="true" variableLength="false">string</command:parameterValue>
+          <dev:type>
+            <maml:name>System.String</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ValidateNumber</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="none">
+        <maml:name>DefaultRegion</maml:name>
+        <maml:description>
+          <maml:para>Region that we are expecting the number to be from. This is only used if the number being parsed is not written in international format. The country_code for the number in this case would be stored as that of the default region supplied. If the number is guaranteed to start with a '+' followed by the country calling code, then "ZZ" can be supplied.</maml:para>
+        </maml:description>
+        <command:parameterValueGroup>
+          <command:parameterValue required="false" variableLength="false">AC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AX</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">AZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BB</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BJ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BQ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">BZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CV</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CX</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">CZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DJ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">DZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">EC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">EE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">EG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">EH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ER</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ES</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ET</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FJ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">FR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GB</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GP</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GQ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">GY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">HK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">HN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">HR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">HT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">HU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ID</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IQ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">IT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">JE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">JM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">JO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">JP</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KP</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">KZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LB</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LV</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">LY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ME</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ML</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MP</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MQ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MV</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MX</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">MZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NP</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">OM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">PY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">QA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SB</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SJ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ST</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SV</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SX</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TD</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TH</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TJ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TO</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TR</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TV</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">TZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">UA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">UG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">US</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">UY</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">UZ</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VC</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VG</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VI</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VN</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">VU</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">WF</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">WS</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">XK</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">YE</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">YT</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ZA</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ZM</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ZW</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">ZZ</command:parameterValue>
+        </command:parameterValueGroup>
+        <command:parameterValue required="true" variableLength="true">System.String</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>Number that we are attempting to parse. This can contain formatting such as +, ( and -, as well as a phone number extension. It can also be provided in RFC3966 format.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">System.String[]</command:parameterValue>
+        <dev:type>
+          <maml:name>System.String[]</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
+        <maml:name>ValidateNumber</maml:name>
+        <maml:description>
+          <maml:para>Will throw a ValidationMetadataException if parsed PhoneNumber is not valid.  Without this, resulting PhoneNumber objects are not checked.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With All Named Parameters ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-PhoneNumber -DefaultRegion "GB" -PhoneNumber "0117 496 0123" -ValidateNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With Only PhoneNumber in E.164 Format ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-PhoneNumber -PhoneNumber "+14155552671"
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With Named Values by Pipeline ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+[pscustomobject]@{PhoneNumber = "0117 496 0123"; DefaultRegion = "GB"} | ConvertTo-PhoneNumber -DefaultRegion "GB"
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- PhoneNumber Value(s) by Pipeline ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+@("0044 0117 496 0123") | ConvertTo-PhoneNumber -DefaultRegion "GB"
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumber</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumber.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil.Parse()</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_Parse_System_String_System_String_</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Format-PhoneNumber</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberUtil.Format()</maml:para>
+      </maml:description>
+      <command:verb>Format</command:verb>
+      <command:noun>PhoneNumber</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Formats a phone number in the specified format using default rules. Note that this does not promise to produce a phone number that the user can dial from where they are - although we do format in either 'national' or 'international' format depending on what the client asks for, we do not currently support a more abbreviated format, such as for users in the same "area" who could potentially dial the number without area code. Note that if the phone number has a country calling code of 0 or an otherwise invalid country calling code, we cannot work out which formatting rules to apply so we return the national significant number with no formatting applied.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Format-PhoneNumber</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>NumberFormat</maml:name>
+          <maml:description />
+          <command:parameterValueGroup>
+            <command:parameterValue required="false" variableLength="false">E164</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">INTERNATIONAL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">NATIONAL</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">RFC3966</command:parameterValue>
+          </command:parameterValueGroup>
+          <command:parameterValue required="true" variableLength="false">PhoneNumberFormat</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumberFormat</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="none">
+        <maml:name>NumberFormat</maml:name>
+        <maml:description>
+          <maml:para>The format the phone number should be formatted into.</maml:para>
+        </maml:description>
+        <command:parameterValueGroup>
+          <command:parameterValue required="false" variableLength="false">E164</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">INTERNATIONAL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">NATIONAL</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">RFC3966</command:parameterValue>
+        </command:parameterValueGroup>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumberFormat</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberFormat</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>The phone number to be formatted.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumber</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberFormat</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>INTERNATIONAL and NATIONAL formats are consistent with the definition in ITU-T Recommendation E123. For example, the number of the Google Switzerland office will be written as "+41 44 668 1800" in INTERNATIONAL format, and as "044 668 1800" in NATIONAL format. E164 format is as per INTERNATIONAL format but with no formatting applied, e.g. "+41446681800". RFC3966 is as per INTERNATIONAL format, but with all spaces and other separating symbols replaced with a hyphen, and with any phone number extension appended with ";ext=". It also will have a prefix of "tel:" added, e.g. "tel:+41-44-668-1800".
+
+Note: If you are considering storing the number in a neutral format, you are highly advised to use the PhoneNumber class.</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para />
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With All Named Parameters ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
+Format-PhoneNumber $PhoneNumber -PhoneNumber -NumberFormat INTERNATIONAL
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- Value from Pipeline with Default Formatting ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" | Format-PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil.Format()</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_Format_PhoneNumbers_PhoneNumber_PhoneNumbers_PhoneNumberFormat_</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberUtil</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberUtil.GetInstance()</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberUtil</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Gets a PhoneNumbers.PhoneNumberUtil instance to carry out international phone
+number formatting, parsing, or validation. The instance is loaded with phone
+number metadata for a number of most commonly used regions.
+
+The PhoneNumbers.PhoneNumberUtil is implemented as a singleton. Therefore, calling
+getInstance multiple times will only result in one instance being created.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberUtil</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberUtil</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Utility for international phone numbers. Functionality includes formatting, parsing and validation.
+
+If you use this library, and want to be notified about important changes, please sign up to our mailing list: [http://groups.google.com/group/libphonenumber-discuss/about](http://groups.google.com/group/libphonenumber-discuss/about)</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples />
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil.GetInstance()</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_GetInstance</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Test-PhoneNumber</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberUtil.IsValidNumber()</maml:para>
+      </maml:description>
+      <command:verb>Test</command:verb>
+      <command:noun>PhoneNumber</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Tests whether a phone number matches a valid pattern. Note this doesn't verify the number is actually in use, which is impossible to tell by just looking at a number itself.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Test-PhoneNumber</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>The phone number that we want to validate.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumber</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.Boolean</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A bool that indicates whether the number is of a valid pattern.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With All Named Parameters ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
+Test-PhoneNumber $PhoneNumber -PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberUtil.IsValidNumber()</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_IsValidNumber_PhoneNumbers_PhoneNumber_</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+</helpItems>
