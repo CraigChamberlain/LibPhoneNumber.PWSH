@@ -36,7 +36,7 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Setup MSBuild.exe
-      run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH -c Release
+      run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH.csproj
 
     - name: Run Pester Tests
       uses: PSModule/Invoke-Pester@v3
