@@ -1,0 +1,49 @@
+name: PWSH Binary Module with Pester Tests
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+
+  build:
+
+    strategy:
+      matrix:
+        configuration: [Release]
+
+    runs-on: windows-latest
+
+    env:
+      Solution_Name: LibPhoneNumber.PWSH                        
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    # Install the .NET Core workload
+    - name: Install .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
+    - name: Setup MSBuild.exe
+      uses: microsoft/setup-msbuild@v2
+      
+    - name: Publish
+      run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH.csproj
+
+    - name: Install Pester Tests
+      shell: pwsh
+      run: Install-Module Pester -Force; ls
+
+    - name: Install Pester Tests
+      shell: pwsh
+      run: .\LibPhoneNumber\Test.ps1
+
+
