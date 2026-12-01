@@ -36,7 +36,7 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Setup MSBuild.exe
-      run: dotnet publish "$PSScriptRoot" -c Release
+      run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH -c Release
 
     - name: Run Pester Tests
       uses: PSModule/Invoke-Pester@v3
@@ -45,9 +45,9 @@ jobs:
       with:
         TestResult_TestSuiteName: IntegrationTests
         Path: ./tests
-        Run_Path: ./src
+        Run_Path: ./LibPhoneNumber/src
         Prescript: |
-            Import-Module "$PSScriptRoot/bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
+            Import-Module "./bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
 
     - name: Status
       shell: pwsh
