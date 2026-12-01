@@ -38,24 +38,12 @@ jobs:
     - name: Setup MSBuild.exe
       run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH.csproj
 
-    - name: Run Pester Tests
-      uses: PSModule/Invoke-Pester@v1
-      with:
-        Path: './LibPhoneNumber/tests'
-        CodeCoverage_Enabled: 'true'
-        CodeCoverage_Path: './LibPhoneNumber/src'
-        CodeCoverage_OutputPath: './coverage.xml'
-        CodeCoverage_OutputFormat: 'JaCoCo'
-        Prescript: |
-          Import-Module "./LibPhoneNumber/bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
-
-    - name: Status
+    - name: Install Pester Tests
       shell: pwsh
-      env:
-        OUTCOME: ${{ steps.action-test.outcome }}
-        CONCLUSION: ${{ steps.action-test.conclusion }}
-      run: |
-        Write-Host "Outcome: [$env:OUTCOME]"
-        Write-Host "Conclusion: [$env:CONCLUSION]"
+      run: Install-Module Pester -Force
+
+    - name: Install Pester Tests
+      shell: pwsh
+      run: "./LibPhoneNumber/Tests.ps1"
 
 
