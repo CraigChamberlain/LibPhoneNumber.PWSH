@@ -6,11 +6,11 @@ namespace LibPhoneNumber
     [Cmdlet("ConvertTo", "PhoneNumber")]
     public class ConvertToPhoneNumberCommand : PhoneNumberCommand
     {
-        public const string defaultRegion = "E164";
-
+        private const string defaultRegion = "ZZ";
+ 
         [ValidateNotNullOrEmpty]
         [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
-        public string[] PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; }
 
         [Parameter(Position = 1, ValueFromPipelineByPropertyName = true)]
         [ValidateSet(typeof(Region))]
@@ -21,24 +21,15 @@ namespace LibPhoneNumber
 
         protected override void ProcessRecord()
         {
-            foreach (var number in PhoneNumber)
-            {
-                PhoneNumber phoneNumber;
-                if (DefaultRegion == defaultRegion)
-                {
-                    phoneNumber = phoneNumberUtil.Parse(number, null);
-                }
-                else
-                {
-                    phoneNumber = phoneNumberUtil.Parse(number, this.DefaultRegion);
-                }
+  
+            var phoneNumber = phoneNumberUtil.Parse(PhoneNumber, this.DefaultRegion);
 
-                if (ValidateNumber.IsPresent && !phoneNumberUtil.IsValidNumber(phoneNumber)) {
-                    throw new ValidationMetadataException($"Comination of PhoneNumber: {number} and DefaultRegion: {DefaultRegion} produce an invalid PhoneNumber object.");
-                }
-
-                WriteObject(phoneNumber);
+            if (ValidateNumber.IsPresent && !phoneNumberUtil.IsValidNumber(phoneNumber)) {
+                throw new ValidationMetadataException($"Comination of PhoneNumber: {phoneNumber} and DefaultRegion: {DefaultRegion} produce an invalid PhoneNumber object.");
             }
+
+            WriteObject(phoneNumber);
+            
             base.ProcessRecord();
         }
     }

@@ -10,7 +10,8 @@ namespace LibPhoneNumber
         {
             var util = PhoneNumberUtil.GetInstance();
             var regions = util.GetSupportedRegions();
-            return util.GetSupportedRegions().ToArray();
+            regions.Add("ZZ"); // Default for E.164
+            return regions.ToArray();
            
         }
     }

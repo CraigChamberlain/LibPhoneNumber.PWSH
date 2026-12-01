@@ -6,6 +6,7 @@ Describe 'ConvertTo-PhoneNumber' {
         @{Name ="UK Number no code"; Number = "0117 496 0123"; Region = "GB"; CountryCode = 44 ; NationalNumber = 1174960123},
         @{Name ="Spanish Number With Spanish Code and + but UK Region"; Number = "+34612 934 213"; Region = "GB"; CountryCode = 34 ; NationalNumber = 612934213},
         @{Name ="Spanish Number With Spanish Code and 00 but UK Region"; Number = "0034612 934 213"; Region = "GB"; CountryCode = 34 ; NationalNumber = 612934213},
+        @{Name ="French Number With French Code and + and ZZ Region"; Number = "+33476804255"; Region = "ZZ"; CountryCode = 33 ; NationalNumber = 476804255},
         @{Name ="French Number With French Code and + but UK Region"; Number = "+33476804255"; Region = "GB"; CountryCode = 33 ; NationalNumber = 476804255},
         @{Name ="French Number With French Code and 00 but UK Region"; Number = "0033476804255"; Region = "GB"; CountryCode = 33 ; NationalNumber = 476804255},
         @{Name ="US Number With No Code and 00 but UK Region"; Number = "2024561111"; Region = "GB"; CountryCode = 44 ; NationalNumber = 2024561111} #This is not a valid UK number.
