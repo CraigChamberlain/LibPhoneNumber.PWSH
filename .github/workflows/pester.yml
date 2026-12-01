@@ -39,15 +39,15 @@ jobs:
       run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH.csproj
 
     - name: Run Pester Tests
-      uses: PSModule/Invoke-Pester@v3
-      id: action-test
-      continue-on-error: true
+      uses: PSModule/Invoke-Pester@v1
       with:
-        TestResult_TestSuiteName: IntegrationTests
-        Path: ./tests
-        Run_Path: ./LibPhoneNumber/src
+        Path: './LibPhoneNumber/tests'
+        CodeCoverage_Enabled: 'true'
+        CodeCoverage_Path: './LibPhoneNumber/src'
+        CodeCoverage_OutputPath: './coverage.xml'
+        CodeCoverage_OutputFormat: 'JaCoCo'
         Prescript: |
-            Import-Module "./bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
+          Import-Module "./bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
 
     - name: Status
       shell: pwsh
