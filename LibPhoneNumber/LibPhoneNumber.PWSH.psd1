@@ -12,7 +12,7 @@
 RootModule = 'LibPhoneNumber.PWSH.dll'
 
 # Version number of this module.
-ModuleVersion = '0.0.1'
+ModuleVersion = '0.0.2'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -30,7 +30,7 @@ CompanyName = 'Craig Chamberlain - IT'
 Copyright = '(c) Craig Chamberlain. All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = "Exposes libphonenumber-csharp package iself ported from google's libphonenumber java package. Includes some helper Cmdlets"
+Description = "Exposes libphonenumber-csharp package itself ported from google's libphonenumber java package. Includes some helper Cmdlets"
 
 # Minimum version of the PowerShell engine required by this module
 #PowerShellVersion = '7.6.10'
@@ -57,7 +57,7 @@ Description = "Exposes libphonenumber-csharp package iself ported from google's 
 # RequiredAssemblies = @()
 
 # Script files (.ps1) that are run in the caller's environment prior to importing this module.
-# ScriptsToProcess = @()
+ScriptsToProcess = @("ImportScript.ps1")
 
 # Type files (.ps1xml) to be loaded when importing this module
 # TypesToProcess = @()
