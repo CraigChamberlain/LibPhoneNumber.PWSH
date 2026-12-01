@@ -47,7 +47,7 @@ jobs:
         CodeCoverage_OutputPath: './coverage.xml'
         CodeCoverage_OutputFormat: 'JaCoCo'
         Prescript: |
-          Import-Module "./bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
+          Import-Module "./LibPhoneNumber/bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
 
     - name: Status
       shell: pwsh
