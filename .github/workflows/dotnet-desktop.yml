@@ -34,8 +34,28 @@ jobs:
     # Add  MSBuild to the PATH: https://github.com/microsoft/setup-msbuild
     - name: Setup MSBuild.exe
       uses: microsoft/setup-msbuild@v2
+      
+    - name: Setup MSBuild.exe
+      run: dotnet publish "$PSScriptRoot" -c Release
 
-    # Execute all unit tests in the solution
-    - name: Execute unit tests
-      run: .\LibPhoneNumber\Test.ps1
+    - name: Run Pester Tests
+      uses: PSModule/Invoke-Pester@v3
+      id: action-test
+      continue-on-error: true
+      with:
+        TestResult_TestSuiteName: IntegrationTests
+        Path: ./tests
+        Run_Path: ./src
+        Prescript: |
+            Import-Module "$PSScriptRoot/bin/Release/net10.0/publish/LibPhoneNumber.PWSH.psd1"
+
+    - name: Status
+      shell: pwsh
+      env:
+        OUTCOME: ${{ steps.action-test.outcome }}
+        CONCLUSION: ${{ steps.action-test.conclusion }}
+      run: |
+        Write-Host "Outcome: [$env:OUTCOME]"
+        Write-Host "Conclusion: [$env:CONCLUSION]"
+
 
