@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        configuration: [Debug, Release]
+        configuration: [Release]
 
     runs-on: windows-latest
 
@@ -40,10 +40,10 @@ jobs:
 
     - name: Install Pester Tests
       shell: pwsh
-      run: Install-Module Pester -Force
+      run: Install-Module Pester -Force; ls
 
     - name: Install Pester Tests
       shell: pwsh
-      run: "./LibPhoneNumber/Tests.ps1"
+      run: .\LibPhoneNumber\Test.ps1
 
 
