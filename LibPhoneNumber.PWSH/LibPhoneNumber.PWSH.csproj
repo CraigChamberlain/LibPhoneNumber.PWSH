@@ -8,7 +8,7 @@
     <Company>Craig Chamberlain IT</Company>
     <Product>PowerShell Module</Product>
     <PackageTags>PSModule</PackageTags>
-    <PackageProjectUrl></PackageProjectUrl>
+    <PackageProjectUrl>https://craigchamberlain.github.io/LibPhoneNumber.PWSH/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/CraigChamberlain/LibPhoneNumber</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
 
