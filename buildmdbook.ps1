@@ -44,13 +44,13 @@ $Summary.AppendLine() > $null
 $helpfilesdir = Join-Path $helpfilesroot $module
 $moduleREADME = Join-Path $helpfilesdir "$module.md"
 
-ContentWithoutHeader -Path (Get-Item  $moduleREADME).Fullname | 
+ContentWithoutHeader -Path (Join-Path $module $moduleREADME | Get-Item ).Fullname | 
     Out-File "./mdbook/src/$module-Module.md" -Force
 
 $Summary.AppendLine("[$module Module]($module-Module.md)") > $null
 $Summary.AppendLine("# Cmdlets") > $null
 $Summary.AppendLine("---") > $null
-Get-ChildItem "$helpfilesdir" | 
+Get-ChildItem (Join-Path $module $helpfilesdir) | 
     Where-Object {$_.BaseName -ne $module} |
     ForEach-Object {
        ContentWithoutHeader -Path $_.Fullname | Out-File "./mdbook/src/$($_.Name)" -Force

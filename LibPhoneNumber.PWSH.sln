@@ -1,12 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.11.12306.390 stable
+VisualStudioVersion = 18.11.12306.390
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibPhoneNumber.PWSH", "LibPhoneNumber\LibPhoneNumber.PWSH.csproj", "{478B0DE5-66A8-DBEB-DF68-D8AA7E268CE2}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{A5CA9678-54CF-42CC-92F1-5544648F3087}"
 	ProjectSection(SolutionItems) = preProject
+		buildmdbook.ps1 = buildmdbook.ps1
 		README.md = README.md
 	EndProjectSection
 EndProject

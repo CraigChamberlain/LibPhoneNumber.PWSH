@@ -3,7 +3,7 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Format-PhoneNumber</title>
+        <title>ConvertTo-PhoneNumber</title>
 
 
         <!-- Custom HTML head -->
@@ -175,29 +175,36 @@
 
                 <div id="content" class="content">
                     <main>
-                        <h1 id="format-phonenumber"><a class="header" href="#format-phonenumber">Format-PhoneNumber</a></h1>
+                        <h1 id="convertto-phonenumber"><a class="header" href="#convertto-phonenumber">ConvertTo-PhoneNumber</a></h1>
 <h2 id="synopsis"><a class="header" href="#synopsis">SYNOPSIS</a></h2>
-<p>Convenience Cmdlet for PhoneNumberUtil.Format()</p>
+<p>Convenience Cmdlet for PhoneNumberUtil.Parse()</p>
 <h2 id="syntax"><a class="header" href="#syntax">SYNTAX</a></h2>
 <h3 id="__allparametersets"><a class="header" href="#__allparametersets">__AllParameterSets</a></h3>
-<pre><code>Format-PhoneNumber [-PhoneNumber] &lt;PhoneNumber&gt; [[-NumberFormat] &lt;PhoneNumberFormat&gt;]
+<pre><code>ConvertTo-PhoneNumber [-PhoneNumber] &lt;string[]&gt; [[-DefaultRegion] &lt;string&gt;] [-ValidateNumber]
 </code></pre>
-<h2 id="aliases"><a class="header" href="#aliases">ALIASES</a></h2>
 <h2 id="description"><a class="header" href="#description">DESCRIPTION</a></h2>
-<p>Formats a phone number in the specified format using default rules. Note that this does not promise to produce a phone number that the user can dial from where they are - although we do format in either 'national' or 'international' format depending on what the client asks for, we do not currently support a more abbreviated format, such as for users in the same "area" who could potentially dial the number without area code. Note that if the phone number has a country calling code of 0 or an otherwise invalid country calling code, we cannot work out which formatting rules to apply so we return the national significant number with no formatting applied.</p>
+<p>Can take a phone number with a variety of formats with a Default Region or simply in E.164 formatting e.g. +14155552671</p>
+<p>Parses a string and returns it in proto buffer format. This method will throw a NumberParseException if the number is not considered to be a possible number.
+Note that validation of whether the number is actually a valid number for a particular region is only performed with the use of the -ValidateNumber switch.
+This could also be done separately with Test-PhoneNumber.</p>
 <h2 id="examples"><a class="header" href="#examples">EXAMPLES</a></h2>
 <h3 id="with-all-named-parameters"><a class="header" href="#with-all-named-parameters">With All Named Parameters</a></h3>
-<pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
-Format-PhoneNumber $PhoneNumber -PhoneNumber -NumberFormat INTERNATIONAL
+<pre><code class="language-powershell">ConvertTo-PhoneNumber -DefaultRegion "GB" -PhoneNumber "0117 496 0123" -ValidateNumber
 </code></pre>
-<h3 id="value-from-pipeline-with-default-formatting"><a class="header" href="#value-from-pipeline-with-default-formatting">Value from Pipeline with Default Formatting</a></h3>
-<pre><code class="language-powershell">ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" | Format-PhoneNumber
+<h3 id="with-only-phonenumber-in-e164-format"><a class="header" href="#with-only-phonenumber-in-e164-format">With Only PhoneNumber in E.164 Format</a></h3>
+<pre><code class="language-powershell">ConvertTo-PhoneNumber -PhoneNumber "+14155552671"
+</code></pre>
+<h3 id="with-named-values-by-pipeline"><a class="header" href="#with-named-values-by-pipeline">With Named Values by Pipeline</a></h3>
+<pre><code class="language-powershell">[pscustomobject]@{PhoneNumber = "0117 496 0123"; DefaultRegion = "GB"} | ConvertTo-PhoneNumber -DefaultRegion "GB"
+</code></pre>
+<h3 id="phonenumber-values-by-pipeline"><a class="header" href="#phonenumber-values-by-pipeline">PhoneNumber Value(s) by Pipeline</a></h3>
+<pre><code class="language-powershell">@("0044 0117 496 0123") | ConvertTo-PhoneNumber -DefaultRegion "GB"
 </code></pre>
 <h2 id="parameters"><a class="header" href="#parameters">PARAMETERS</a></h2>
-<h3 id="-numberformat"><a class="header" href="#-numberformat">-NumberFormat</a></h3>
-<p>The format the phone number should be formatted into.</p>
-<pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumberFormat
-DefaultValue: 'E164'
+<h3 id="-defaultregion"><a class="header" href="#-defaultregion">-DefaultRegion</a></h3>
+<p>Region that we are expecting the number to be from. This is only used if the number being parsed is not written in international format. The country_code for the number in this case would be stored as that of the default region supplied. If the number is guaranteed to start with a '+' followed by the country calling code, then "ZZ" can be supplied.</p>
+<pre><code class="language-yaml">Type: System.String
+DefaultValue: 'ZZ'
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
@@ -208,12 +215,12 @@ ParameterSets:
   ValueFromPipelineByPropertyName: true
   ValueFromRemainingArguments: false
 DontShow: false
-AcceptedValues: ['E164', 'INTERNATIONAL', 'NATIONAL', 'RFC3966']
+AcceptedValues: ['AC','AD','AE','AF','AG','AI','AL','AM','AO','AR','AS','AT','AU','AW','AX','AZ','BA','BB','BD','BE','BF','BG','BH','BI','BJ','BL','BM','BN','BO','BQ','BR','BS','BT','BW','BY','BZ','CA','CC','CD','CF','CG','CH','CI','CK','CL','CM','CN','CO','CR','CU','CV','CW','CX','CY','CZ','DE','DJ','DK','DM','DO','DZ','EC','EE','EG','EH','ER','ES','ET','FI','FJ','FK','FM','FO','FR','GA','GB','GD','GE','GF','GG','GH','GI','GL','GM','GN','GP','GQ','GR','GT','GU','GW','GY','HK','HN','HR','HT','HU','ID','IE','IL','IM','IN','IO','IQ','IR','IS','IT','JE','JM','JO','JP','KE','KG','KH','KI','KM','KN','KP','KR','KW','KY','KZ','LA','LB','LC','LI','LK','LR','LS','LT','LU','LV','LY','MA','MC','MD','ME','MF','MG','MH','MK','ML','MM','MN','MO','MP','MQ','MR','MS','MT','MU','MV','MW','MX','MY','MZ','NA','NC','NE','NF','NG','NI','NL','NO','NP','NR','NU','NZ','OM','PA','PE','PF','PG','PH','PK','PL','PM','PR','PS','PT','PW','PY','QA','RE','RO','RS','RU','RW','SA','SB','SC','SD','SE','SG','SH','SI','SJ','SK','SL','SM','SN','SO','SR','SS','ST','SV','SX','SY','SZ','TA','TC','TD','TG','TH','TJ','TK','TL','TM','TN','TO','TR','TT','TV','TW','TZ','UA','UG','US','UY','UZ','VA','VC','VE','VG','VI','VN','VU','WF','WS','XK','YE','YT','ZA','ZM','ZW','ZZ']
 HelpMessage: ''
 </code></pre>
 <h3 id="-phonenumber"><a class="header" href="#-phonenumber">-PhoneNumber</a></h3>
-<p>The phone number to be formatted.</p>
-<pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumber
+<p>Number that we are attempting to parse. This can contain formatting such as +, ( and -, as well as a phone number extension. It can also be provided in RFC3966 format.</p>
+<pre><code class="language-yaml">Type: System.String[]
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -228,35 +235,51 @@ DontShow: false
 AcceptedValues: []
 HelpMessage: ''
 </code></pre>
+<h3 id="-validatenumber"><a class="header" href="#-validatenumber">-ValidateNumber</a></h3>
+<p>Will throw a ValidationMetadataException if parsed PhoneNumber is not valid.  Without this, resulting PhoneNumber objects are not checked.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
 <h3 id="commonparameters"><a class="header" href="#commonparameters">CommonParameters</a></h3>
 <p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
 -InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
 -ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
 <a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
 <h2 id="inputs"><a class="header" href="#inputs">INPUTS</a></h2>
+<h3 id="systemstring"><a class="header" href="#systemstring">System.String</a></h3>
+<h3 id="systemstring-1"><a class="header" href="#systemstring-1">System.String</a></h3>
+<h3 id="systemmanagementautomationswitchparameter"><a class="header" href="#systemmanagementautomationswitchparameter">System.Management.Automation.SwitchParameter</a></h3>
+<h2 id="outputs"><a class="header" href="#outputs">OUTPUTS</a></h2>
 <h3 id="phonenumbersphonenumber"><a class="header" href="#phonenumbersphonenumber">PhoneNumbers.PhoneNumber</a></h3>
 <p>Object from the libphonenumber-csharp library.</p>
-<h3 id="phonenumbersphonenumberformat"><a class="header" href="#phonenumbersphonenumberformat">PhoneNumbers.PhoneNumberFormat</a></h3>
-<p>INTERNATIONAL and NATIONAL formats are consistent with the definition in ITU-T Recommendation E123. For example, the number of the Google Switzerland office will be written as "+41 44 668 1800" in INTERNATIONAL format, and as "044 668 1800" in NATIONAL format. E164 format is as per INTERNATIONAL format but with no formatting applied, e.g. "+41446681800". RFC3966 is as per INTERNATIONAL format, but with all spaces and other separating symbols replaced with a hyphen, and with any phone number extension appended with ";ext=". It also will have a prefix of "tel:" added, e.g. "tel:+41-44-668-1800".</p>
-<p>Note: If you are considering storing the number in a neutral format, you are highly advised to use the PhoneNumber class.</p>
-<h2 id="outputs"><a class="header" href="#outputs">OUTPUTS</a></h2>
-<h3 id="systemstring"><a class="header" href="#systemstring">System.String</a></h3>
 <h2 id="notes"><a class="header" href="#notes">NOTES</a></h2>
 <h2 id="related-links"><a class="header" href="#related-links">RELATED LINKS</a></h2>
 <ul>
-<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html">PhoneNumbers.PhoneNumberUtil</a></li>
-<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_Format_PhoneNumbers_PhoneNumber_PhoneNumbers_PhoneNumberFormat_">PhoneNumbers.PhoneNumberUtil.Format()</a></li>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumber.html">PhoneNumbers.PhoneNumber</a></li>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_Parse_System_String_System_String_">PhoneNumbers.PhoneNumberUtil.Parse()</a></li>
 </ul>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="ConvertTo-PhoneNumber.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="LibPhoneNumber.PWSH-Module.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
-                            <a rel="next prefetch" href="Get-PhoneNumberUtil.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="Format-PhoneNumber.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <i class="fa fa-angle-right"></i>
                             </a>
 
@@ -266,33 +289,17 @@ HelpMessage: ''
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="ConvertTo-PhoneNumber.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="LibPhoneNumber.PWSH-Module.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 
-                    <a rel="next prefetch" href="Get-PhoneNumberUtil.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="Format-PhoneNumber.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <i class="fa fa-angle-right"></i>
                     </a>
             </nav>
 
         </div>
 
-        <!-- Livereload script (if served using the cli tool) -->
-        <script>
-            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
-            const socket = new WebSocket(wsAddress);
-            socket.onmessage = function (event) {
-                if (event.data === "reload") {
-                    socket.close();
-                    location.reload();
-                }
-            };
-
-            window.onbeforeunload = function() {
-                socket.close();
-            }
-        </script>
 
 
 
