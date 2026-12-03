@@ -36,7 +36,7 @@ jobs:
       uses: microsoft/setup-msbuild@v2
       
     - name: Publish
-      run: dotnet publish ./LibPhoneNumber/LibPhoneNumber.PWSH.csproj
+      run: dotnet publish ./LibPhoneNumber.PWSH/LibPhoneNumber.PWSH.csproj
 
     - name: Install Pester Tests
       shell: pwsh
@@ -44,6 +44,6 @@ jobs:
 
     - name: Install Pester Tests
       shell: pwsh
-      run: .\LibPhoneNumber\Test.ps1
+      run: .\LibPhoneNumber.PWSH\Test.ps1
 
 

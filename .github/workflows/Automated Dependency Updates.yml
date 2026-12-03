@@ -40,7 +40,7 @@ jobs:
             id: test
             if: ${{ steps.update.outputs.updated == 'true' }}
             shell: pwsh
-            run: .\LibPhoneNumber\Test.ps1
+            run: .\LibPhoneNumber.PWSH\Test.ps1
       
           - name: Push
             id: push
