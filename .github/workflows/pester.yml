@@ -38,11 +38,11 @@ jobs:
     - name: Publish
       run: dotnet publish ./LibPhoneNumber.PWSH/LibPhoneNumber.PWSH.csproj
 
-    - name: Install Pester Tests
+    - name: Install Pester
       shell: pwsh
       run: Install-Module Pester -Force; ls
 
-    - name: Install Pester Tests
+    - name: Run Pester Tests
       shell: pwsh
       run: .\LibPhoneNumber.PWSH\Test.ps1
 
