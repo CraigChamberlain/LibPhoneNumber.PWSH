@@ -40,7 +40,7 @@ jobs:
 
     - name: Install Pester
       shell: pwsh
-      run: Install-Module Pester -Force; ls
+      run: Install-Module Pester -Force
 
     - name: Run Pester Tests
       shell: pwsh
