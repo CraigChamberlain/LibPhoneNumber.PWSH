@@ -399,3 +399,4 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 /SendMail/Publish.ps1
+/LibPhoneNumber/mdbook/src

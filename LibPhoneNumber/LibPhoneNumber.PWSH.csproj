@@ -38,4 +38,9 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="docs\" />
+    <Folder Include="mdbook\src\" />
+  </ItemGroup>
+
 </Project>
