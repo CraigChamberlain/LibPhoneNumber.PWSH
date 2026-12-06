@@ -10,6 +10,7 @@ jobs:
 
       permissions:
         contents: write
+        pull-requests: write
       steps:
           - name: Checkout
             uses: actions/checkout@v7
@@ -45,13 +46,11 @@ jobs:
             if: ${{ steps.update.outputs.updated == 'true' }}
             shell: pwsh
             run: .\LibPhoneNumber.PWSH\Test.ps1
-      
-          - name: Push
-            id: push
-            if: ${{ steps.update.outputs.updated == 'true' }}
-            uses: stefanzweifel/git-auto-commit-action@v7
-            with:
-              commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-              commit_user_name: github-actions[bot]
-              commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
-              commit_message: Automated Dependency Updates
+          
+          - name: Dummy File
+            shell: pwsh
+            run: touch dummy.txt
+
+
+          - name: Create Pull Request
+            uses: peter-evans/create-pull-request@v8
