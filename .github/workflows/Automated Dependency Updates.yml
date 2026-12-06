@@ -29,10 +29,10 @@ jobs:
             run: |        
                 OUTPUT=$(dotnet outdated)        
                 if [[ $OUTPUT =~ "No outdated dependencies" ]]; then
-                    echo "::set-output name=updated::false"        
+                    echo "{name}=false" >> $GITHUB_OUTPUT      
                 else            
                     dotnet outdated -u                    
-                    echo "::set-output name=updated::true"        
+                    echo "{name}=true" >> $GITHUB_OUTPUT     
                 fi      
             shell: bash
             
