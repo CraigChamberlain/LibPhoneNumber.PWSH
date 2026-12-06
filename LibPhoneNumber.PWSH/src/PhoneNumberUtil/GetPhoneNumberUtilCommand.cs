@@ -3,7 +3,7 @@
 namespace LibPhoneNumber
 {
     [Cmdlet("Get", "PhoneNumberUtil")]
-    public class GetPhoneNumberUtilCommand : PhoneNumberCommand
+    public class GetPhoneNumberUtilCommand : PhoneNumberUtilCommand
     {
         protected override void ProcessRecord()
         {

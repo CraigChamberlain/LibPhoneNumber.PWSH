@@ -3,7 +3,7 @@ using PhoneNumbers;
 
 namespace LibPhoneNumber
 {
-    public class PhoneNumberCommand : PSCmdlet
+    public class PhoneNumberUtilCommand : PSCmdlet
     {
         protected PhoneNumberUtil phoneNumberUtil;
 

@@ -4,7 +4,7 @@ using PhoneNumbers;
 namespace LibPhoneNumber
 {
     [Cmdlet("ConvertTo", "PhoneNumber")]
-    public class ConvertToPhoneNumberCommand : PhoneNumberCommand
+    public class ConvertToPhoneNumberCommand : PhoneNumberUtilCommand
     {
         private const string defaultRegion = "ZZ";
  
@@ -16,7 +16,7 @@ namespace LibPhoneNumber
         [ValidateSet(typeof(Region))]
         public string DefaultRegion { get; set; } = defaultRegion;
 
-        [Parameter(ValueFromPipelineByPropertyName = true)]
+        [Parameter(Position = 2, ValueFromPipelineByPropertyName = true)]
         public SwitchParameter ValidateNumber { get; set; }
 
         protected override void ProcessRecord()
