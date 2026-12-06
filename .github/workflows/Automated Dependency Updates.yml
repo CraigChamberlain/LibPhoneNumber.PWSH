@@ -51,6 +51,5 @@ jobs:
             shell: pwsh
             run: touch dummy.txt
 
-
           - name: Create Pull Request
             uses: peter-evans/create-pull-request@v8
