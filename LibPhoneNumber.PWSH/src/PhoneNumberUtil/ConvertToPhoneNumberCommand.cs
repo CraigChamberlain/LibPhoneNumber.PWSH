@@ -24,12 +24,16 @@ namespace LibPhoneNumber
   
             var phoneNumber = phoneNumberUtil.Parse(PhoneNumber, this.DefaultRegion);
 
-            if (ValidateNumber.IsPresent && !phoneNumberUtil.IsValidNumber(phoneNumber)) {
-                throw new ValidationMetadataException($"Comination of PhoneNumber: {phoneNumber} and DefaultRegion: {DefaultRegion} produce an invalid PhoneNumber object.");
-            }
+            if (ValidateNumber.IsPresent && !phoneNumberUtil.IsValidNumber(phoneNumber))
+            {
+                var e = new ValidationMetadataException($"Comination of PhoneNumber: {PhoneNumber} and DefaultRegion: {DefaultRegion} produce an invalid PhoneNumber object.");
+                WriteError(new ErrorRecord(e, "Number is not Valid", ErrorCategory.InvalidArgument, PhoneNumber));
 
-            WriteObject(phoneNumber);
-            
+            }
+            else
+            {
+                WriteObject(phoneNumber);
+            }
             base.ProcessRecord();
         }
     }

@@ -8,6 +8,7 @@ namespace LibPhoneNumber
     {
 
         [ValidateNotNullOrEmpty]
+        [PhoneNumberTransformation]
         [Parameter(Mandatory = true, Position = 0, ValueFromPipeline = true, ValueFromPipelineByPropertyName = true)]
         public PhoneNumber PhoneNumber { get; set; }
 

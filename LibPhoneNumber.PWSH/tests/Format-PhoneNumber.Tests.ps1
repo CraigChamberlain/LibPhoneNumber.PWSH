@@ -56,7 +56,22 @@ Describe 'Format-PhoneNumber' {
 
         Format-PhoneNumber -PhoneNumber $phoneNumber | Should -Be $E164
     }
+
+   
+
+
+    It "Transformations" {
+
+         $phoneNumberBuilder = [PhoneNumbers.PhoneNumber+Builder]::new()
+            $phoneNumberBuilder.CountryCode = "1"
+            $phoneNumberBuilder.NationalNumber = "2024561111"
+            $phoneNumber = $phoneNumberBuilder.Build()
+        [pscustomobject]@{NumberFormat = "International";  PhoneNumber = $phoneNumber} | Format-PhoneNumber | Should -Be "+1 202-456-1111"
     
+
+        [pscustomobject]@{NumberFormat = "International";  PhoneNumber = "+12024561111"} | Format-PhoneNumber  | Should -Be "+1 202-456-1111"
     
+        "+12024561111" | Format-PhoneNumber -NumberFormat "International" | Should -Be "+1 202-456-1111"
+    }
    
 }

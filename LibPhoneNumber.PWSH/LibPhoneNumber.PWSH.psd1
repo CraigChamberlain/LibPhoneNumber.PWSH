@@ -12,7 +12,7 @@
 RootModule = 'LibPhoneNumber.PWSH.dll'
 
 # Version number of this module.
-ModuleVersion = '0.0.3'
+ModuleVersion = '0.0.4'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -76,7 +76,13 @@ CmdletsToExport = @(
     "ConvertTo-PhoneNumber",
     "Test-PhoneNumber",
     "Get-PhoneNumberUtil",
-    "Format-PhoneNumber"
+    "Format-PhoneNumber",
+    "Get-PhoneNumberCarrier",
+    "Get-PhoneNumberLocation",
+    "Get-PhoneNumberTimeZone",
+    "Get-PhoneNumberTimeZoneMapper",
+    "Get-PhoneNumberOfflineGeocoder",
+    "Get-PhoneNumberCarrierMapper"
 )
 
 # Variables to export from this module
