@@ -811,6 +811,724 @@ ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" | Format-PhoneNumber
   </command:command>
   <command:command>
     <command:details>
+      <command:name>Get-PhoneNumberCarrier</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale),
+PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) and
+PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberCarrier</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Gets the name of the carrier for the given mobile/pager number, in the language provided.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberCarrier</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DefaultLocale</maml:name>
+          <maml:description />
+          <command:parameterValueGroup>
+            <command:parameterValue required="false" variableLength="false">English</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">French</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">German</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Italian</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Korean</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Language</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SimplifiedChinese</command:parameterValue>
+          </command:parameterValueGroup>
+          <command:parameterValue required="true" variableLength="false">Locale</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.Locale</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ValidateNumber</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ErrorsAsEmptyString</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberCarrier</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DefaultLocale</maml:name>
+          <maml:description />
+          <command:parameterValueGroup>
+            <command:parameterValue required="false" variableLength="false">English</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">French</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">German</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Italian</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Korean</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Language</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SimplifiedChinese</command:parameterValue>
+          </command:parameterValueGroup>
+          <command:parameterValue required="true" variableLength="false">Locale</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.Locale</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ErrorsAsEmptyString</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>OnlySafe</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="none">
+        <maml:name>DefaultLocale</maml:name>
+        <maml:description>
+          <maml:para>The language code in which the name should be written.</maml:para>
+        </maml:description>
+        <command:parameterValueGroup>
+          <command:parameterValue required="false" variableLength="false">English</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">French</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">German</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Italian</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Korean</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Language</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SimplifiedChinese</command:parameterValue>
+        </command:parameterValueGroup>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.Locale</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.Locale</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="3" aliases="none">
+        <maml:name>ErrorsAsEmptyString</maml:name>
+        <maml:description>
+          <maml:para>The libphonenumber-csharp methods return an empty string on error.  This behaviour is restored by this switch.  Otherwise, errors will be written to the host and the cmdlet return null.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="Named" aliases="none">
+        <maml:name>OnlySafe</maml:name>
+        <maml:description>
+          <maml:para>Causes the use of the PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) method.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>The phone number that we want to find the carrier of.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumber</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="2" aliases="none">
+        <maml:name>ValidateNumber</maml:name>
+        <maml:description>
+          <maml:para>Uses the PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale) method, otherwise PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)
+ is used and pre-validation is assumed.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.Locale</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Cmdlet Flag</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A carrier name for the given phone number.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With E164 string number ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ "+440117 496 0123" | Test-PhoneNumberCarrier -DefaultLocale English
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With All Named Parameters and PhoneNumber Object ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
+Test-PhoneNumberCarrier $PhoneNumber -PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberToCarrierMapper</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToCarrierMapper.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.Locale</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberCarrierMapper</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetInstance()</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberCarrierMapper</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>A phone prefix mapper which provides carrier information related to a phone number.
+
+Carrier data is the one the number was originally allocated to. If the country supports mobile number portability the number might not belong to the returned carrier anymore.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberCarrierMapper</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberToCarrierMapper</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Using singleton instance to perfom methods. ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumberCarrierMapper = Get-PhoneNumberCarrierMapper
+$PhoneNumberCarrierMapper.GetSafeDisplayName($number, $locale)
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberToCarrierMapper</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToCarrierMapper.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.Locale</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberLocation</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) and
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale)</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberLocation</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Returns a text description for the given phone number, in the language provided. The description might consist of the name of the country where the phone number is from, or the name of the geographical area the phone number is from if more detailed information is available.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberLocation</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="1" aliases="none">
+          <maml:name>DefaultLocale</maml:name>
+          <maml:description />
+          <command:parameterValueGroup>
+            <command:parameterValue required="false" variableLength="false">English</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">French</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">German</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Italian</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Korean</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">Language</command:parameterValue>
+            <command:parameterValue required="false" variableLength="false">SimplifiedChinese</command:parameterValue>
+          </command:parameterValueGroup>
+          <command:parameterValue required="true" variableLength="false">Locale</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.Locale</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ValidateNumber</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ErrorsAsEmptyString</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="none">
+        <maml:name>DefaultLocale</maml:name>
+        <maml:description>
+          <maml:para>The language code in which the name should be written.</maml:para>
+        </maml:description>
+        <command:parameterValueGroup>
+          <command:parameterValue required="false" variableLength="false">English</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">French</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">German</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Italian</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Korean</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">Language</command:parameterValue>
+          <command:parameterValue required="false" variableLength="false">SimplifiedChinese</command:parameterValue>
+        </command:parameterValueGroup>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.Locale</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.Locale</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="3" aliases="none">
+        <maml:name>ErrorsAsEmptyString</maml:name>
+        <maml:description>
+          <maml:para>The libphonenumber-csharp methods return an empty string on error.  This behaviour is restored by this switch.  Otherwise, errors will be written to the host and the cmdlet return null.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>The phone number that we want to find the location of.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumber</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="2" aliases="none">
+        <maml:name>ValidateNumber</maml:name>
+        <maml:description>
+          <maml:para>Causes the uses the PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) method.  Otherwise validity is assumed and the
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale) method is used.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.Locale</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Cmdlet Flag</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A text description for the given language code for the given phone number, or an error if the number could come from multiple countries, or the country code is invalid.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With E164 string number ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ "+440117 496 0123" | Get-PhoneNumberLocation -DefaultLocale English
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With All Named Parameters and PhoneNumber Object ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
+ Get-PhoneNumberLocation $PhoneNumber -PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberOfflineGeocoder</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberOfflineGeocoder.html</maml:uri>
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.Locale</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberOfflineGeocoder</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetInstance()</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberOfflineGeocoder</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para />
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberOfflineGeocoder</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberOfflineGeocoder</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples />
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberOfflineGeocoder</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberOfflineGeocoder.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberTimeZone</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) and
+PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber).</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberTimeZone</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Returns a list of time zones to which a phone number belongs. This method assumes that the number is geo-localizable. We consider fixed-line and mobile numbers possible candidates for geo-localization.
+
+param number a valid phone number for which we want to get the time zones to which it belongs return a list of the corresponding time zones or a single element list with the default unknown time zone if no other time zone was found or if the number was invalid</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberTimeZone</maml:name>
+        <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="false" position="0" aliases="none">
+          <maml:name>PhoneNumber</maml:name>
+          <maml:description />
+          <command:parameterValue required="true" variableLength="false">PhoneNumber</command:parameterValue>
+          <dev:type>
+            <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+          </dev:type>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="false" position="named" aliases="none">
+          <maml:name>ValidateNumber</maml:name>
+          <maml:description />
+          <dev:type>
+            <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+          </dev:type>
+        </command:parameter>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters>
+      <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="true (ByValue, ByPropertyName)" position="0" aliases="none">
+        <maml:name>PhoneNumber</maml:name>
+        <maml:description>
+          <maml:para>The phone number that we want to find the TimeZones of.</maml:para>
+        </maml:description>
+        <command:parameterValue required="true" variableLength="true">PhoneNumbers.PhoneNumber</command:parameterValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="true (ByPropertyName)" position="1" aliases="none">
+        <maml:name>ValidateNumber</maml:name>
+        <maml:description>
+          <maml:para>Causes use of the PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber) method.  Otherwise validity is assumed and the
+ PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) method is used.</maml:para>
+        </maml:description>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+      </command:parameter>
+    </command:parameters>
+    <command:inputTypes>
+      <command:inputType>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumber</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:inputType>
+      <command:inputType>
+        <dev:type>
+          <maml:name>System.Management.Automation.SwitchParameter</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Cmdlet Flag</maml:para>
+        </maml:description>
+      </command:inputType>
+    </command:inputTypes>
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>List of System.String</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>A list of the corresponding time zones or a single element list with the default unknown time zone if no other time zone was found or if the number was invalid</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- With E164 string number ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ "+440117 496 0123" | Get-PhoneNumberTimeZone -Validate
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With All Named Parameters and PhoneNumber Object ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
+ Get-PhoneNumberTimeZone $PhoneNumber -PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberToTimeZonesMapper</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToTimeZonesMapper.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
+      <command:name>Get-PhoneNumberTimeZoneMapper</command:name>
+      <maml:description>
+        <maml:para>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetInstance()</maml:para>
+      </maml:description>
+      <command:verb>Get</command:verb>
+      <command:noun>PhoneNumberTimeZoneMapper</command:noun>
+    </command:details>
+    <maml:description>
+      <maml:para>Gets a PhoneNumberToTimeZonesMapper instance to use in the discovery of a number's Time Zones.
+
+The PhoneNumberToTimeZonesMapper is implemented as a singleton. Therefore, calling this method multiple times will only result in one instance being created.</maml:para>
+    </maml:description>
+    <command:syntax>
+      <command:syntaxItem>
+        <maml:name>Get-PhoneNumberTimeZoneMapper</maml:name>
+      </command:syntaxItem>
+    </command:syntax>
+    <command:parameters />
+    <command:inputTypes />
+    <command:returnValues>
+      <command:returnValue>
+        <dev:type>
+          <maml:name>PhoneNumbers.PhoneNumberToTimeZonesMapper</maml:name>
+        </dev:type>
+        <maml:description>
+          <maml:para>Object from the libphonenumber-csharp library.</maml:para>
+        </maml:description>
+      </command:returnValue>
+    </command:returnValues>
+    <maml:alertSet>
+      <maml:alert>
+        <maml:para />
+      </maml:alert>
+    </maml:alertSet>
+    <command:examples>
+      <command:example>
+        <maml:title>--------- Using singleton instance to perfom methods. ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+PhoneNumberTimeZoneMapper = Get-PhoneNumberTimeZoneMapper
+PhoneNumberTimeZoneMapper.GetTimeZonesForGeographicalNumber($number)
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>PhoneNumbers.PhoneNumberToTimeZonesMapper</maml:linkText>
+        <maml:uri>https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToTimeZonesMapper.html</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:details>
       <command:name>Get-PhoneNumberUtil</command:name>
       <maml:description>
         <maml:para>Convenience Cmdlet for PhoneNumberUtil.GetInstance()</maml:para>
@@ -930,7 +1648,17 @@ If you use this library, and want to be notified about important changes, please
     </maml:alertSet>
     <command:examples>
       <command:example>
-        <maml:title>--------- With All Named Parameters ---------</maml:title>
+        <maml:title>--------- With E164 string number ---------</maml:title>
+        <maml:introduction>
+          <maml:para>```powershell
+ "+440117 496 0123" | Test-PhoneNumber
+```</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+      <command:example>
+        <maml:title>--------- With All Named Parameters and PhoneNumber Object ---------</maml:title>
         <maml:introduction>
           <maml:para>```powershell
 $PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123"
