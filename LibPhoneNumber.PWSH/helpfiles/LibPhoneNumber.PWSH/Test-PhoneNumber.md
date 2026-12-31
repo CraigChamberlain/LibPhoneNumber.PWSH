@@ -33,8 +33,13 @@ Tests whether a phone number matches a valid pattern. Note this doesn't verify t
 
 ## EXAMPLES
 
+### With E164 string number
 
-### With All Named Parameters
+```powershell
+ "+440117 496 0123" | Test-PhoneNumber 
+```     
+
+### With All Named Parameters and PhoneNumber Object
 
 ```powershell
 $PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 

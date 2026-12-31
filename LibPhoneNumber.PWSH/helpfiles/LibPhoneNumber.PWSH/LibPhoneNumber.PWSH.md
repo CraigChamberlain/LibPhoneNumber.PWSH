@@ -5,7 +5,7 @@ HelpInfoUri: ''
 Locale: en-GB
 Module Guid: 410dc852-ae60-3fb9-ab98-44d0a8a39cfb
 Module Name: LibPhoneNumber.PWSH
-ms.date: 12/01/2026
+ms.date: 12/31/2026
 PlatyPS schema version: 2024-05-01
 title: LibPhoneNumber.PWSH Module
 ---
@@ -25,6 +25,34 @@ Convenience Cmdlet for PhoneNumberUtil.Parse()
 ### [Format-PhoneNumber](Format-PhoneNumber.md)
 
 Convenience Cmdlet for PhoneNumberUtil.Format()
+
+### [Get-PhoneNumberCarrier](Get-PhoneNumberCarrier.md)
+
+Convenience Cmdlet for PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale),
+PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) and
+PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)
+
+### [Get-PhoneNumberCarrierMapper](Get-PhoneNumberCarrierMapper.md)
+
+Convenience Cmdlet for PhoneNumberToCarrierMapper.GetInstance()
+
+### [Get-PhoneNumberLocation](Get-PhoneNumberLocation.md)
+
+Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) and
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale)
+
+### [Get-PhoneNumberOfflineGeocoder](Get-PhoneNumberOfflineGeocoder.md)
+
+Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetInstance()
+
+### [Get-PhoneNumberTimeZone](Get-PhoneNumberTimeZone.md)
+
+Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) and
+PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber).
+
+### [Get-PhoneNumberTimeZoneMapper](Get-PhoneNumberTimeZoneMapper.md)
+
+Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetInstance()
 
 ### [Get-PhoneNumberUtil](Get-PhoneNumberUtil.md)
 
