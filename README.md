@@ -2,11 +2,19 @@
 
 Exposes [libphonenumber-csharp](https://twcclegg.github.io/libphonenumber-csharp/docs/) C# port of Google's [libphonenumber library](https://github.com/google/libphonenumber). 
 
+Docs are avaialable here @ [project site](https://craigchamberlain.github.io/LibPhoneNumber.PWSH/)
+
 Includes some helper Cmdlets with auto-complete and validation on constrained parameters:
 - ConvertTo-PhoneNumber
 - Test-PhoneNumber
 - Get-PhoneNumberUtil
 - Format-PhoneNumber
+- Get-PhoneNumberCarrier
+- Get-PhoneNumberLocation
+- Get-PhoneNumberTimeZone
+- Get-PhoneNumberTimeZoneMapper
+- Get-PhoneNumberOfflineGeocoder
+- Get-PhoneNumberCarrierMapper
 
 ## Install
 
