@@ -184,6 +184,22 @@
 <p>Convenience Cmdlet for PhoneNumberUtil.Parse()</p>
 <h3 id="format-phonenumber"><a class="header" href="#format-phonenumber"><a href="Format-PhoneNumber.html">Format-PhoneNumber</a></a></h3>
 <p>Convenience Cmdlet for PhoneNumberUtil.Format()</p>
+<h3 id="get-phonenumbercarrier"><a class="header" href="#get-phonenumbercarrier"><a href="Get-PhoneNumberCarrier.html">Get-PhoneNumberCarrier</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale),
+PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) and
+PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)</p>
+<h3 id="get-phonenumbercarriermapper"><a class="header" href="#get-phonenumbercarriermapper"><a href="Get-PhoneNumberCarrierMapper.html">Get-PhoneNumberCarrierMapper</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetInstance()</p>
+<h3 id="get-phonenumberlocation"><a class="header" href="#get-phonenumberlocation"><a href="Get-PhoneNumberLocation.html">Get-PhoneNumberLocation</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) and
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale)</p>
+<h3 id="get-phonenumberofflinegeocoder"><a class="header" href="#get-phonenumberofflinegeocoder"><a href="Get-PhoneNumberOfflineGeocoder.html">Get-PhoneNumberOfflineGeocoder</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetInstance()</p>
+<h3 id="get-phonenumbertimezone"><a class="header" href="#get-phonenumbertimezone"><a href="Get-PhoneNumberTimeZone.html">Get-PhoneNumberTimeZone</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) and
+PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber).</p>
+<h3 id="get-phonenumbertimezonemapper"><a class="header" href="#get-phonenumbertimezonemapper"><a href="Get-PhoneNumberTimeZoneMapper.html">Get-PhoneNumberTimeZoneMapper</a></a></h3>
+<p>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetInstance()</p>
 <h3 id="get-phonenumberutil"><a class="header" href="#get-phonenumberutil"><a href="Get-PhoneNumberUtil.html">Get-PhoneNumberUtil</a></a></h3>
 <p>Convenience Cmdlet for PhoneNumberUtil.GetInstance()</p>
 <h3 id="test-phonenumber"><a class="header" href="#test-phonenumber"><a href="Test-PhoneNumber.html">Test-PhoneNumber</a></a></h3>
@@ -355,57 +371,471 @@ HelpMessage: ''
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html">PhoneNumbers.PhoneNumberUtil</a></li>
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_Format_PhoneNumbers_PhoneNumber_PhoneNumbers_PhoneNumberFormat_">PhoneNumbers.PhoneNumberUtil.Format()</a></li>
 </ul>
-<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumberutil-1"><a class="header" href="#get-phonenumberutil-1">Get-PhoneNumberUtil</a></h1>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumbercarrier-1"><a class="header" href="#get-phonenumbercarrier-1">Get-PhoneNumberCarrier</a></h1>
 <h2 id="synopsis-2"><a class="header" href="#synopsis-2">SYNOPSIS</a></h2>
-<p>Convenience Cmdlet for PhoneNumberUtil.GetInstance()</p>
+<p>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale),
+PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) and
+PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)</p>
 <h2 id="syntax-2"><a class="header" href="#syntax-2">SYNTAX</a></h2>
-<h3 id="__allparametersets-2"><a class="header" href="#__allparametersets-2">__AllParameterSets</a></h3>
-<pre><code>Get-PhoneNumberUtil
+<h3 id="default-default"><a class="header" href="#default-default">Default (Default)</a></h3>
+<pre><code>Get-PhoneNumberCarrier [-PhoneNumber] &lt;PhoneNumber&gt; [[-DefaultLocale] &lt;Locale&gt;] [-ValidateNumber]
+ [-ErrorsAsEmptyString]
+</code></pre>
+<h3 id="safe"><a class="header" href="#safe">Safe</a></h3>
+<pre><code>Get-PhoneNumberCarrier [-PhoneNumber] &lt;PhoneNumber&gt; [[-DefaultLocale] &lt;Locale&gt;]
+ [-ErrorsAsEmptyString] [-OnlySafe]
 </code></pre>
 <h2 id="aliases-1"><a class="header" href="#aliases-1">ALIASES</a></h2>
 <h2 id="description-3"><a class="header" href="#description-3">DESCRIPTION</a></h2>
-<p>Gets a PhoneNumbers.PhoneNumberUtil instance to carry out international phone
-number formatting, parsing, or validation. The instance is loaded with phone
-number metadata for a number of most commonly used regions.</p>
-<p>The PhoneNumbers.PhoneNumberUtil is implemented as a singleton. Therefore, calling
-getInstance multiple times will only result in one instance being created.</p>
+<p>Gets the name of the carrier for the given mobile/pager number, in the language provided.</p>
 <h2 id="examples-2"><a class="header" href="#examples-2">EXAMPLES</a></h2>
-<pre><code class="language-powershell">Get-PhoneNumberUtil
+<h3 id="with-e164-string-number"><a class="header" href="#with-e164-string-number">With E164 string number</a></h3>
+<pre><code class="language-powershell"> "+440117 496 0123" | Test-PhoneNumberCarrier -DefaultLocale English
+</code></pre>
+<h3 id="with-all-named-parameters-and-phonenumber-object"><a class="header" href="#with-all-named-parameters-and-phonenumber-object">With All Named Parameters and PhoneNumber Object</a></h3>
+<pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
+Test-PhoneNumberCarrier $PhoneNumber -PhoneNumber
 </code></pre>
 <h2 id="parameters-2"><a class="header" href="#parameters-2">PARAMETERS</a></h2>
+<h3 id="-defaultlocale"><a class="header" href="#-defaultlocale">-DefaultLocale</a></h3>
+<p>The language code in which the name should be written.</p>
+<pre><code class="language-yaml">Type: PhoneNumbers.Locale
+DefaultValue: 'English'
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: ['English','French','German','Italian','Korean','Language','SimplifiedChinese']
+HelpMessage: ''
+</code></pre>
+<h3 id="-errorsasemptystring"><a class="header" href="#-errorsasemptystring">-ErrorsAsEmptyString</a></h3>
+<p>The libphonenumber-csharp methods return an empty string on error.  This behaviour is restored by this switch.  Otherwise, errors will be written to the host and the cmdlet return null.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 3
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-onlysafe"><a class="header" href="#-onlysafe">-OnlySafe</a></h3>
+<p>Causes the use of the PhoneNumberToCarrierMapper.GetSafeDisplayName(PhoneNumber, Locale) method.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: Safe
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-phonenumber-2"><a class="header" href="#-phonenumber-2">-PhoneNumber</a></h3>
+<p>The phone number that we want to find the carrier of.</p>
+<pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumber
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: true
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-validatenumber-1"><a class="header" href="#-validatenumber-1">-ValidateNumber</a></h3>
+<p>Uses the PhoneNumberToCarrierMapper.GetNameForNumber(PhoneNumber, Locale) method, otherwise PhoneNumberToCarrierMapper.GetNameForValidNumber(PhoneNumber, Locale)
+is used and pre-validation is assumed.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: Default
+  Position: 2
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
 <h3 id="commonparameters-2"><a class="header" href="#commonparameters-2">CommonParameters</a></h3>
 <p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
 -InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
 -ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
 <a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
 <h2 id="inputs-2"><a class="header" href="#inputs-2">INPUTS</a></h2>
+<h3 id="phonenumbersphonenumber-2"><a class="header" href="#phonenumbersphonenumber-2">PhoneNumbers.PhoneNumber</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h3 id="phonenumberslocale"><a class="header" href="#phonenumberslocale">PhoneNumbers.Locale</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h3 id="systemmanagementautomationswitchparameter-1"><a class="header" href="#systemmanagementautomationswitchparameter-1">System.Management.Automation.SwitchParameter</a></h3>
+<p>Cmdlet Flag</p>
 <h2 id="outputs-2"><a class="header" href="#outputs-2">OUTPUTS</a></h2>
+<h3 id="systemstring-3"><a class="header" href="#systemstring-3">System.String</a></h3>
+<p>A carrier name for the given phone number.</p>
+<h2 id="notes-2"><a class="header" href="#notes-2">NOTES</a></h2>
+<h2 id="related-links-2"><a class="header" href="#related-links-2">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToCarrierMapper.html">PhoneNumbers.PhoneNumberToCarrierMapper</a></li>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html">PhoneNumbers.Locale</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumbercarriermapper-1"><a class="header" href="#get-phonenumbercarriermapper-1">Get-PhoneNumberCarrierMapper</a></h1>
+<h2 id="synopsis-3"><a class="header" href="#synopsis-3">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberToCarrierMapper.GetInstance()</p>
+<h2 id="syntax-3"><a class="header" href="#syntax-3">SYNTAX</a></h2>
+<h3 id="__allparametersets-2"><a class="header" href="#__allparametersets-2">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberCarrierMapper
+</code></pre>
+<h2 id="aliases-2"><a class="header" href="#aliases-2">ALIASES</a></h2>
+<h2 id="description-4"><a class="header" href="#description-4">DESCRIPTION</a></h2>
+<p>A phone prefix mapper which provides carrier information related to a phone number.</p>
+<p>Carrier data is the one the number was originally allocated to. If the country supports mobile number portability the number might not belong to the returned carrier anymore.</p>
+<h2 id="examples-3"><a class="header" href="#examples-3">EXAMPLES</a></h2>
+<h3 id="using-singleton-instance-to-perfom-methods"><a class="header" href="#using-singleton-instance-to-perfom-methods">Using singleton instance to perfom methods.</a></h3>
+<pre><code class="language-powershell">$PhoneNumberCarrierMapper = Get-PhoneNumberCarrierMapper
+$PhoneNumberCarrierMapper.GetSafeDisplayName($number, $locale)
+</code></pre>
+<h2 id="parameters-3"><a class="header" href="#parameters-3">PARAMETERS</a></h2>
+<h3 id="commonparameters-3"><a class="header" href="#commonparameters-3">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-3"><a class="header" href="#inputs-3">INPUTS</a></h2>
+<h2 id="outputs-3"><a class="header" href="#outputs-3">OUTPUTS</a></h2>
+<h3 id="phonenumbersphonenumbertocarriermapper"><a class="header" href="#phonenumbersphonenumbertocarriermapper">PhoneNumbers.PhoneNumberToCarrierMapper</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h2 id="notes-3"><a class="header" href="#notes-3">NOTES</a></h2>
+<h2 id="related-links-3"><a class="header" href="#related-links-3">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToCarrierMapper.html">PhoneNumbers.PhoneNumberToCarrierMapper</a></li>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html">PhoneNumbers.Locale</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumberlocation-1"><a class="header" href="#get-phonenumberlocation-1">Get-PhoneNumberLocation</a></h1>
+<h2 id="synopsis-4"><a class="header" href="#synopsis-4">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) and
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale)</p>
+<h2 id="syntax-4"><a class="header" href="#syntax-4">SYNTAX</a></h2>
+<h3 id="__allparametersets-3"><a class="header" href="#__allparametersets-3">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberLocation [-PhoneNumber] &lt;PhoneNumber&gt; [[-DefaultLocale] &lt;Locale&gt;] [-ValidateNumber]
+ [-ErrorsAsEmptyString]
+</code></pre>
+<h2 id="aliases-3"><a class="header" href="#aliases-3">ALIASES</a></h2>
+<h2 id="description-5"><a class="header" href="#description-5">DESCRIPTION</a></h2>
+<p>Returns a text description for the given phone number, in the language provided. The description might consist of the name of the country where the phone number is from, or the name of the geographical area the phone number is from if more detailed information is available.</p>
+<h2 id="examples-4"><a class="header" href="#examples-4">EXAMPLES</a></h2>
+<h3 id="with-e164-string-number-1"><a class="header" href="#with-e164-string-number-1">With E164 string number</a></h3>
+<pre><code class="language-powershell"> "+440117 496 0123" | Get-PhoneNumberLocation -DefaultLocale English
+</code></pre>
+<h3 id="with-all-named-parameters-and-phonenumber-object-1"><a class="header" href="#with-all-named-parameters-and-phonenumber-object-1">With All Named Parameters and PhoneNumber Object</a></h3>
+<pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
+ Get-PhoneNumberLocation $PhoneNumber -PhoneNumber
+</code></pre>
+<h2 id="parameters-4"><a class="header" href="#parameters-4">PARAMETERS</a></h2>
+<h3 id="-defaultlocale-1"><a class="header" href="#-defaultlocale-1">-DefaultLocale</a></h3>
+<p>The language code in which the name should be written.</p>
+<pre><code class="language-yaml">Type: PhoneNumbers.Locale
+DefaultValue: 'English'
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: ['English','French','German','Italian','Korean','Language','SimplifiedChinese']
+HelpMessage: ''
+</code></pre>
+<h3 id="-errorsasemptystring-1"><a class="header" href="#-errorsasemptystring-1">-ErrorsAsEmptyString</a></h3>
+<p>The libphonenumber-csharp methods return an empty string on error.  This behaviour is restored by this switch.  Otherwise, errors will be written to the host and the cmdlet return null.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 3
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-phonenumber-3"><a class="header" href="#-phonenumber-3">-PhoneNumber</a></h3>
+<p>The phone number that we want to find the location of.</p>
+<pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumber
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: true
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-validatenumber-2"><a class="header" href="#-validatenumber-2">-ValidateNumber</a></h3>
+<p>Causes the uses the PhoneNumberOfflineGeocoder.GetDescriptionForNumber(PhoneNumber, Locale) method.  Otherwise validity is assumed and the
+PhoneNumberOfflineGeocoder.GetDescriptionForValidNumber(PhoneNumber, Locale) method is used.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 2
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="commonparameters-4"><a class="header" href="#commonparameters-4">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-4"><a class="header" href="#inputs-4">INPUTS</a></h2>
+<h3 id="phonenumbersphonenumber-3"><a class="header" href="#phonenumbersphonenumber-3">PhoneNumbers.PhoneNumber</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h3 id="phonenumberslocale-1"><a class="header" href="#phonenumberslocale-1">PhoneNumbers.Locale</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h3 id="systemmanagementautomationswitchparameter-2"><a class="header" href="#systemmanagementautomationswitchparameter-2">System.Management.Automation.SwitchParameter</a></h3>
+<p>Cmdlet Flag</p>
+<h2 id="outputs-4"><a class="header" href="#outputs-4">OUTPUTS</a></h2>
+<h3 id="systemstring-4"><a class="header" href="#systemstring-4">System.String</a></h3>
+<p>A text description for the given language code for the given phone number, or an error if the number could come from multiple countries, or the country code is invalid.</p>
+<h2 id="notes-4"><a class="header" href="#notes-4">NOTES</a></h2>
+<h2 id="related-links-4"><a class="header" href="#related-links-4">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberOfflineGeocoder.html">PhoneNumbers.PhoneNumberOfflineGeocoder</a></li>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.Locale.html">PhoneNumbers.Locale</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumberofflinegeocoder-1"><a class="header" href="#get-phonenumberofflinegeocoder-1">Get-PhoneNumberOfflineGeocoder</a></h1>
+<h2 id="synopsis-5"><a class="header" href="#synopsis-5">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberOfflineGeocoder.GetInstance()</p>
+<h2 id="syntax-5"><a class="header" href="#syntax-5">SYNTAX</a></h2>
+<h3 id="__allparametersets-4"><a class="header" href="#__allparametersets-4">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberOfflineGeocoder
+</code></pre>
+<h2 id="aliases-4"><a class="header" href="#aliases-4">ALIASES</a></h2>
+<h2 id="description-6"><a class="header" href="#description-6">DESCRIPTION</a></h2>
+<p>Gets a PhoneNumberOfflineGeocoder instance to carry out international phone number geocoding.</p>
+<p>The PhoneNumberOfflineGeocoder is implemented as a singleton. Therefore, calling this method multiple times will only result in one instance being created.</p>
+<h3 id="using-singleton-instance-to-perfom-methods-1"><a class="header" href="#using-singleton-instance-to-perfom-methods-1">Using singleton instance to perfom methods.</a></h3>
+<pre><code class="language-powershell">PhoneNumberOfflineGeocoder = Get-PhoneNumberOfflineGeocoder
+PhoneNumberOfflineGeocoder.GetDescriptionForNumber($number, $locale)
+</code></pre>
+<h2 id="parameters-5"><a class="header" href="#parameters-5">PARAMETERS</a></h2>
+<h3 id="commonparameters-5"><a class="header" href="#commonparameters-5">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-5"><a class="header" href="#inputs-5">INPUTS</a></h2>
+<h2 id="outputs-5"><a class="header" href="#outputs-5">OUTPUTS</a></h2>
+<h3 id="phonenumbersphonenumberofflinegeocoder"><a class="header" href="#phonenumbersphonenumberofflinegeocoder">PhoneNumbers.PhoneNumberOfflineGeocoder</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h2 id="notes-5"><a class="header" href="#notes-5">NOTES</a></h2>
+<h2 id="related-links-5"><a class="header" href="#related-links-5">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberOfflineGeocoder.html">PhoneNumbers.PhoneNumberOfflineGeocoder</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumbertimezone-1"><a class="header" href="#get-phonenumbertimezone-1">Get-PhoneNumberTimeZone</a></h1>
+<h2 id="synopsis-6"><a class="header" href="#synopsis-6">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) and
+PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber).</p>
+<h2 id="syntax-6"><a class="header" href="#syntax-6">SYNTAX</a></h2>
+<h3 id="__allparametersets-5"><a class="header" href="#__allparametersets-5">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberTimeZone [-PhoneNumber] &lt;PhoneNumber&gt; [-ValidateNumber]
+</code></pre>
+<h2 id="aliases-5"><a class="header" href="#aliases-5">ALIASES</a></h2>
+<h2 id="description-7"><a class="header" href="#description-7">DESCRIPTION</a></h2>
+<p>Returns a list of time zones to which a phone number belongs. This method assumes that the number is geo-localizable. We consider fixed-line and mobile numbers possible candidates for geo-localization.</p>
+<p>param number a valid phone number for which we want to get the time zones to which it belongs return a list of the corresponding time zones or a single element list with the default unknown time zone if no other time zone was found or if the number was invalid</p>
+<h2 id="examples-5"><a class="header" href="#examples-5">EXAMPLES</a></h2>
+<h3 id="with-e164-string-number-2"><a class="header" href="#with-e164-string-number-2">With E164 string number</a></h3>
+<pre><code class="language-powershell"> "+440117 496 0123" | Get-PhoneNumberTimeZone -Validate
+</code></pre>
+<h3 id="with-all-named-parameters-and-phonenumber-object-2"><a class="header" href="#with-all-named-parameters-and-phonenumber-object-2">With All Named Parameters and PhoneNumber Object</a></h3>
+<pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
+ Get-PhoneNumberTimeZone $PhoneNumber -PhoneNumber
+</code></pre>
+<h2 id="parameters-6"><a class="header" href="#parameters-6">PARAMETERS</a></h2>
+<h3 id="-phonenumber-4"><a class="header" href="#-phonenumber-4">-PhoneNumber</a></h3>
+<p>The phone number that we want to find the TimeZones of.</p>
+<pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumber
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: true
+  ValueFromPipeline: true
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="-validatenumber-3"><a class="header" href="#-validatenumber-3">-ValidateNumber</a></h3>
+<p>Causes use of the PhoneNumberToTimeZonesMapper.GetTimeZonesForNumber(PhoneNumber) method.  Otherwise validity is assumed and the
+PhoneNumberToTimeZonesMapper.GetTimeZonesForGeographicalNumber(PhoneNumber) method is used.</p>
+<pre><code class="language-yaml">Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: true
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+</code></pre>
+<h3 id="commonparameters-6"><a class="header" href="#commonparameters-6">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-6"><a class="header" href="#inputs-6">INPUTS</a></h2>
+<h3 id="phonenumbersphonenumber-4"><a class="header" href="#phonenumbersphonenumber-4">PhoneNumbers.PhoneNumber</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h3 id="systemmanagementautomationswitchparameter-3"><a class="header" href="#systemmanagementautomationswitchparameter-3">System.Management.Automation.SwitchParameter</a></h3>
+<p>Cmdlet Flag</p>
+<h2 id="outputs-6"><a class="header" href="#outputs-6">OUTPUTS</a></h2>
+<h3 id="list-of-systemstring"><a class="header" href="#list-of-systemstring">List of System.String</a></h3>
+<p>A list of the corresponding time zones or a single element list with the default unknown time zone if no other time zone was found or if the number was invalid</p>
+<h2 id="notes-6"><a class="header" href="#notes-6">NOTES</a></h2>
+<h2 id="related-links-6"><a class="header" href="#related-links-6">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToTimeZonesMapper.html">PhoneNumbers.PhoneNumberToTimeZonesMapper</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumbertimezonemapper-1"><a class="header" href="#get-phonenumbertimezonemapper-1">Get-PhoneNumberTimeZoneMapper</a></h1>
+<h2 id="synopsis-7"><a class="header" href="#synopsis-7">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberToTimeZonesMapper.GetInstance()</p>
+<h2 id="syntax-7"><a class="header" href="#syntax-7">SYNTAX</a></h2>
+<h3 id="__allparametersets-6"><a class="header" href="#__allparametersets-6">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberTimeZoneMapper
+</code></pre>
+<h2 id="aliases-6"><a class="header" href="#aliases-6">ALIASES</a></h2>
+<h2 id="description-8"><a class="header" href="#description-8">DESCRIPTION</a></h2>
+<p>Gets a PhoneNumberToTimeZonesMapper instance to use in the discovery of a number's Time Zones.</p>
+<p>The PhoneNumberToTimeZonesMapper is implemented as a singleton. Therefore, calling this method multiple times will only result in one instance being created.</p>
+<h2 id="examples-6"><a class="header" href="#examples-6">EXAMPLES</a></h2>
+<h3 id="using-singleton-instance-to-perfom-methods-2"><a class="header" href="#using-singleton-instance-to-perfom-methods-2">Using singleton instance to perfom methods.</a></h3>
+<pre><code class="language-powershell">PhoneNumberTimeZoneMapper = Get-PhoneNumberTimeZoneMapper
+PhoneNumberTimeZoneMapper.GetTimeZonesForGeographicalNumber($number)
+</code></pre>
+<h2 id="parameters-7"><a class="header" href="#parameters-7">PARAMETERS</a></h2>
+<h3 id="commonparameters-7"><a class="header" href="#commonparameters-7">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-7"><a class="header" href="#inputs-7">INPUTS</a></h2>
+<h2 id="outputs-7"><a class="header" href="#outputs-7">OUTPUTS</a></h2>
+<h3 id="phonenumbersphonenumbertotimezonesmapper"><a class="header" href="#phonenumbersphonenumbertotimezonesmapper">PhoneNumbers.PhoneNumberToTimeZonesMapper</a></h3>
+<p>Object from the libphonenumber-csharp library.</p>
+<h2 id="notes-7"><a class="header" href="#notes-7">NOTES</a></h2>
+<h2 id="related-links-7"><a class="header" href="#related-links-7">RELATED LINKS</a></h2>
+<ul>
+<li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberToTimeZonesMapper.html">PhoneNumbers.PhoneNumberToTimeZonesMapper</a></li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="get-phonenumberutil-1"><a class="header" href="#get-phonenumberutil-1">Get-PhoneNumberUtil</a></h1>
+<h2 id="synopsis-8"><a class="header" href="#synopsis-8">SYNOPSIS</a></h2>
+<p>Convenience Cmdlet for PhoneNumberUtil.GetInstance()</p>
+<h2 id="syntax-8"><a class="header" href="#syntax-8">SYNTAX</a></h2>
+<h3 id="__allparametersets-7"><a class="header" href="#__allparametersets-7">__AllParameterSets</a></h3>
+<pre><code>Get-PhoneNumberUtil
+</code></pre>
+<h2 id="aliases-7"><a class="header" href="#aliases-7">ALIASES</a></h2>
+<h2 id="description-9"><a class="header" href="#description-9">DESCRIPTION</a></h2>
+<p>Gets a PhoneNumbers.PhoneNumberUtil instance to carry out international phone
+number formatting, parsing, or validation. The instance is loaded with phone
+number metadata for a number of most commonly used regions.</p>
+<p>The PhoneNumbers.PhoneNumberUtil is implemented as a singleton. Therefore, calling
+getInstance multiple times will only result in one instance being created.</p>
+<h2 id="examples-7"><a class="header" href="#examples-7">EXAMPLES</a></h2>
+<pre><code class="language-powershell">Get-PhoneNumberUtil
+</code></pre>
+<h2 id="parameters-8"><a class="header" href="#parameters-8">PARAMETERS</a></h2>
+<h3 id="commonparameters-8"><a class="header" href="#commonparameters-8">CommonParameters</a></h3>
+<p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
+-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
+-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
+<a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
+<h2 id="inputs-8"><a class="header" href="#inputs-8">INPUTS</a></h2>
+<h2 id="outputs-8"><a class="header" href="#outputs-8">OUTPUTS</a></h2>
 <h3 id="phonenumbersphonenumberutil"><a class="header" href="#phonenumbersphonenumberutil">PhoneNumbers.PhoneNumberUtil</a></h3>
 <p>Utility for international phone numbers. Functionality includes formatting, parsing and validation.</p>
 <p>If you use this library, and want to be notified about important changes, please sign up to our mailing list: <a href="http://groups.google.com/group/libphonenumber-discuss/about">http://groups.google.com/group/libphonenumber-discuss/about</a></p>
-<h2 id="notes-2"><a class="header" href="#notes-2">NOTES</a></h2>
-<h2 id="related-links-2"><a class="header" href="#related-links-2">RELATED LINKS</a></h2>
+<h2 id="notes-8"><a class="header" href="#notes-8">NOTES</a></h2>
+<h2 id="related-links-8"><a class="header" href="#related-links-8">RELATED LINKS</a></h2>
 <ul>
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html">PhoneNumbers.PhoneNumberUtil</a></li>
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_GetInstance">PhoneNumbers.PhoneNumberUtil.GetInstance()</a></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="test-phonenumber-1"><a class="header" href="#test-phonenumber-1">Test-PhoneNumber</a></h1>
-<h2 id="synopsis-3"><a class="header" href="#synopsis-3">SYNOPSIS</a></h2>
+<h2 id="synopsis-9"><a class="header" href="#synopsis-9">SYNOPSIS</a></h2>
 <p>Convenience Cmdlet for PhoneNumberUtil.IsValidNumber()</p>
-<h2 id="syntax-3"><a class="header" href="#syntax-3">SYNTAX</a></h2>
-<h3 id="__allparametersets-3"><a class="header" href="#__allparametersets-3">__AllParameterSets</a></h3>
+<h2 id="syntax-9"><a class="header" href="#syntax-9">SYNTAX</a></h2>
+<h3 id="__allparametersets-8"><a class="header" href="#__allparametersets-8">__AllParameterSets</a></h3>
 <pre><code>Test-PhoneNumber [-PhoneNumber] &lt;PhoneNumber&gt;
 </code></pre>
-<h2 id="aliases-2"><a class="header" href="#aliases-2">ALIASES</a></h2>
-<h2 id="description-4"><a class="header" href="#description-4">DESCRIPTION</a></h2>
+<h2 id="aliases-8"><a class="header" href="#aliases-8">ALIASES</a></h2>
+<h2 id="description-10"><a class="header" href="#description-10">DESCRIPTION</a></h2>
 <p>Tests whether a phone number matches a valid pattern. Note this doesn't verify the number is actually in use, which is impossible to tell by just looking at a number itself.</p>
-<h2 id="examples-3"><a class="header" href="#examples-3">EXAMPLES</a></h2>
-<h3 id="with-all-named-parameters-2"><a class="header" href="#with-all-named-parameters-2">With All Named Parameters</a></h3>
+<h2 id="examples-8"><a class="header" href="#examples-8">EXAMPLES</a></h2>
+<h3 id="with-e164-string-number-3"><a class="header" href="#with-e164-string-number-3">With E164 string number</a></h3>
+<pre><code class="language-powershell"> "+440117 496 0123" | Test-PhoneNumber 
+</code></pre>
+<h3 id="with-all-named-parameters-and-phonenumber-object-3"><a class="header" href="#with-all-named-parameters-and-phonenumber-object-3">With All Named Parameters and PhoneNumber Object</a></h3>
 <pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
 Test-PhoneNumber $PhoneNumber -PhoneNumber
 </code></pre>
-<h2 id="parameters-3"><a class="header" href="#parameters-3">PARAMETERS</a></h2>
-<h3 id="-phonenumber-2"><a class="header" href="#-phonenumber-2">-PhoneNumber</a></h3>
+<h2 id="parameters-9"><a class="header" href="#parameters-9">PARAMETERS</a></h2>
+<h3 id="-phonenumber-5"><a class="header" href="#-phonenumber-5">-PhoneNumber</a></h3>
 <p>The phone number that we want to validate.</p>
 <pre><code class="language-yaml">Type: PhoneNumbers.PhoneNumber
 DefaultValue: ''
@@ -422,19 +852,19 @@ DontShow: false
 AcceptedValues: []
 HelpMessage: ''
 </code></pre>
-<h3 id="commonparameters-3"><a class="header" href="#commonparameters-3">CommonParameters</a></h3>
+<h3 id="commonparameters-9"><a class="header" href="#commonparameters-9">CommonParameters</a></h3>
 <p>This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,
 -InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,
 -ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see
 <a href="https://go.microsoft.com/fwlink/?LinkID=113216">about_CommonParameters</a>.</p>
-<h2 id="inputs-3"><a class="header" href="#inputs-3">INPUTS</a></h2>
-<h3 id="phonenumbersphonenumber-2"><a class="header" href="#phonenumbersphonenumber-2">PhoneNumbers.PhoneNumber</a></h3>
+<h2 id="inputs-9"><a class="header" href="#inputs-9">INPUTS</a></h2>
+<h3 id="phonenumbersphonenumber-5"><a class="header" href="#phonenumbersphonenumber-5">PhoneNumbers.PhoneNumber</a></h3>
 <p>Object from the libphonenumber-csharp library.</p>
-<h2 id="outputs-3"><a class="header" href="#outputs-3">OUTPUTS</a></h2>
+<h2 id="outputs-9"><a class="header" href="#outputs-9">OUTPUTS</a></h2>
 <h3 id="systemboolean"><a class="header" href="#systemboolean">System.Boolean</a></h3>
 <p>A bool that indicates whether the number is of a valid pattern.</p>
-<h2 id="notes-3"><a class="header" href="#notes-3">NOTES</a></h2>
-<h2 id="related-links-3"><a class="header" href="#related-links-3">RELATED LINKS</a></h2>
+<h2 id="notes-9"><a class="header" href="#notes-9">NOTES</a></h2>
+<h2 id="related-links-9"><a class="header" href="#related-links-9">RELATED LINKS</a></h2>
 <ul>
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html">PhoneNumbers.PhoneNumberUtil</a></li>
 <li><a href="https://twcclegg.github.io/libphonenumber-csharp/docs/api/PhoneNumbers.PhoneNumberUtil.html#PhoneNumbers_PhoneNumberUtil_IsValidNumber_PhoneNumbers_PhoneNumber_">PhoneNumbers.PhoneNumberUtil.IsValidNumber()</a></li>

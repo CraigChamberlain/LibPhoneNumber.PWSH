@@ -186,7 +186,10 @@
 <h2 id="description"><a class="header" href="#description">DESCRIPTION</a></h2>
 <p>Tests whether a phone number matches a valid pattern. Note this doesn't verify the number is actually in use, which is impossible to tell by just looking at a number itself.</p>
 <h2 id="examples"><a class="header" href="#examples">EXAMPLES</a></h2>
-<h3 id="with-all-named-parameters"><a class="header" href="#with-all-named-parameters">With All Named Parameters</a></h3>
+<h3 id="with-e164-string-number"><a class="header" href="#with-e164-string-number">With E164 string number</a></h3>
+<pre><code class="language-powershell"> "+440117 496 0123" | Test-PhoneNumber 
+</code></pre>
+<h3 id="with-all-named-parameters-and-phonenumber-object"><a class="header" href="#with-all-named-parameters-and-phonenumber-object">With All Named Parameters and PhoneNumber Object</a></h3>
 <pre><code class="language-powershell">$PhoneNumber = ConvertTo-PhoneNumber -PhoneNumber "+440117 496 0123" 
 Test-PhoneNumber $PhoneNumber -PhoneNumber
 </code></pre>
