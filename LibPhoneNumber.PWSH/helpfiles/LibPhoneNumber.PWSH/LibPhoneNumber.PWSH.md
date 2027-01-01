@@ -5,7 +5,7 @@ HelpInfoUri: ''
 Locale: en-GB
 Module Guid: 410dc852-ae60-3fb9-ab98-44d0a8a39cfb
 Module Name: LibPhoneNumber.PWSH
-ms.date: 12/31/2026
+ms.date: 01/01/2027
 PlatyPS schema version: 2024-05-01
 title: LibPhoneNumber.PWSH Module
 ---
@@ -21,6 +21,10 @@ Exposes libphonenumber-csharp package itself ported from google's libphonenumber
 ### [ConvertTo-PhoneNumber](ConvertTo-PhoneNumber.md)
 
 Convenience Cmdlet for PhoneNumberUtil.Parse()
+
+### [Find-PhoneNumber](Find-PhoneNumber.md)
+
+Convenience Cmdlet for PhoneNumberUtil.FindNumbers(Text, DefaultRegion, Leniency, MaxTries)
 
 ### [Format-PhoneNumber](Format-PhoneNumber.md)
 
